@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodDash India</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+
+    :root{
+      --primary:#E8751A;
+      --primary-soft:#FDEBD0;
+      --secondary:#2B9B7C;
+      --bg-light:#FFFBF7;
+      --text-dark:#1E1E1E;
+      --text-muted:#6B6B6B;
+      --border-light:#EAE5DE;
+    }
+
+    body{
+      background:#f5f2eb;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .phone-frame{
+      width:100%;
+      max-width:390px;
+      background:white;
+      border-radius:30px;
+      padding:18px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .screen{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .onboarding-header{
+      text-align:center;
+      padding-top:10px;
+    }
+
+    .onboarding-header i{
+      font-size:3rem;
+      color:var(--primary);
+      background:var(--primary-soft);
+      padding:20px;
+      border-radius:50%;
+      margin-bottom:12px;
+    }
+
+    .onboarding-header h1{
+      font-size:2rem;
+    }
+
+    .onboarding-header p{
+      color:var(--text-muted);
+      margin-top:6px;
+    }
+
+    .btn-primary,
+    .btn-google{
+      border:none;
+      border-radius:40px;
+      padding:14px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:white;
+    }
+
+    .btn-google{
+      background:white;
+      border:1px solid var(--border-light);
+    }
+
+    .btn-primary:hover,
+    .btn-google:hover{
+      transform:scale(0.98);
+    }
+
+    .restaurant-card,
+    .menu-item,
+    .cart-box{
+      background:var(--bg-light);
+      border:1px solid var(--border-light);
+      border-radius:18px;
+    }
+
+    .restaurant-card{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px;
+    }
+
+    .restaurant-icon{
+      width:55px;
+      height:55px;
+      border-radius:15px;
+      background:#ffe6d2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.7rem;
+    }
+
+    .restaurant-info h4{
+      margin-bottom:4px;
+    }
+
+    .restaurant-info p{
+      color:var(--text-muted);
+      font-size:0.8rem;
+    }
+
+    .menu-container{
+      background:var(--bg-light);
+      border-radius:20px;
+      padding:10px 16px;
+    }
+
+    .menu-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px 0;
+      border:none;
+      border-bottom:1px solid var(--border-light);
+      border-radius:0;
+      background:none;
+    }
+
+    .menu-item:last-child{
+      border-bottom:none;
+    }
+
+    .menu-desc h4{
+      margin-bottom:4px;
+    }
+
+    .menu-desc p{
+      font-size:0.75rem;
+      color:var(--text-muted);
+    }
+
+    .price{
+      font-weight:700;
+    }
+
+    .add-btn{
+      width:32px;
+      height:32px;
+      border:none;
+      border-radius:50%;
+      background:var(--primary-soft);
+      color:var(--primary);
+      font-size:1.1rem;
+      font-weight:bold;
+      margin-left:12px;
+      cursor:pointer;
+    }
+
+    .menu-price{
+      display:flex;
+      align-items:center;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .badge{
+      background:var(--secondary);
+      color:white;
+      padding:4px 10px;
+      border-radius:20px;
+      font-size:0.75rem;
+    }
+
+    .cart-box{
+      padding:14px;
+    }
+
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      padding:8px 0;
+      border-bottom:1px solid var(--border-light);
+    }
+
+    .cart-item:last-child{
+      border-bottom:none;
+    }
+
+    .total-row{
+      display:flex;
+      justify-content:space-between;
+      font-weight:700;
+      padding-top:14px;
+      margin-top:10px;
+      border-top:1px solid var(--border-light);
+    }
+
+    .success-box{
+      display:none;
+      background:#e7fff2;
+      color:#14804a;
+      padding:12px;
+      border-radius:14px;
+      text-align:center;
+      font-size:0.9rem;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="phone-frame">
+
+  <div class="screen">
+
+    <div class="onboarding-header">
+      <i class="fas fa-utensils"></i>
+      <h1>FoodDash India</h1>
+      <p>Fresh Indian meals delivered fast</p>
+    </div>
+
+    <button class="btn-primary">
+      <i class="fas fa-envelope"></i>
+      Continue with Email
+    </button>
+
+    <button class="btn-google" id="googleBtn">
+      <i class="fab fa-google"></i>
+      Sign in with Google
+    </button>
+
+    <div class="success-box" id="loginSuccess">
+      ✅ Signed in successfully with Google
+    </div>
+
+    <div class="section-title">
+      <h2>Popular Near You</h2>
+      <i class="fas fa-sliders-h" style="color:#E8751A"></i>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="restaurant-icon">🍛</div>
+      <div class="restaurant-info">
+        <h4>Andhra Spice Kitchen</h4>
+        <p>⭐ 4.8 • 20-30 mins</p>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <div class="restaurant-icon">🍗</div>
+      <div class="restaurant-info">
+        <h4>Hyderabad Biryani Hub</h4>
+        <p>⭐ 4.9 • 15-25 mins</p>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Indian Specials</h2>
+      <span class="badge" id="cartCount">0 items</span>
+    </div>
+
+    <div class="menu-container">
+
+      <div class="menu-item">
+        <div class="menu-desc">
+          <h4>Chicken Biryani</h4>
+          <p>Hyderabadi dum biryani</p>
+        </div>
+
+        <div class="menu-price">
+          <span class="price">₹249</span>
+          <button class="add-btn" data-name="Chicken Biryani" data-price="249">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-desc">
+          <h4>Masala Dosa</h4>
+          <p>Crispy dosa with chutney</p>
+        </div>
+
+        <div class="menu-price">
+          <span class="price">₹129</span>
+          <button class="add-btn" data-name="Masala Dosa" data-price="129">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-desc">
+          <h4>Paneer Butter Masala</h4>
+          <p>Paneer in creamy gravy</p>
+        </div>
+
+        <div class="menu-price">
+          <span class="price">₹219</span>
+          <button class="add-btn" data-name="Paneer Butter Masala" data-price="219">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-desc">
+          <h4>Butter Naan</h4>
+          <p>Soft naan with butter</p>
+        </div>
+
+        <div class="menu-price">
+          <span class="price">₹49</span>
+          <button class="add-btn" data-name="Butter Naan" data-price="49">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-desc">
+          <h4>Gulab Jamun</h4>
+          <p>Soft Indian sweet</p>
+        </div>
+
+        <div class="menu-price">
+          <span class="price">₹89</span>
+          <button class="add-btn" data-name="Gulab Jamun" data-price="89">+</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-title">
+      <h2>Your Cart</h2>
+    </div>
+
+    <div class="cart-box" id="cartBox">
+      <p style="color:#6B6B6B">No items added yet</p>
+    </div>
+
+    <button class="btn-primary" id="checkoutBtn">
+      Place Order
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+  // Google Sign In Demo
+  const googleBtn = document.getElementById('googleBtn');
+  const loginSuccess = document.getElementById('loginSuccess');
+
+  googleBtn.addEventListener('click', () => {
+    loginSuccess.style.display = 'block';
+  });
+
+
+  // Cart Functionality
+  const addButtons = document.querySelectorAll('.add-btn');
+  const cartBox = document.getElementById('cartBox');
+  const cartCount = document.getElementById('cartCount');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+
+  let cart = [];
+
+  addButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      const itemName = button.dataset.name;
+      const itemPrice = Number(button.dataset.price);
+
+      cart.push({
+        name: itemName,
+        price: itemPrice
+      });
+
+      updateCart();
+
+    });
+
+  });
+
+
+  function updateCart(){
+
+    cartBox.innerHTML = '';
+
+    let total = 0;
+
+    if(cart.length === 0){
+      cartBox.innerHTML = '<p style="color:#6B6B6B">No items added yet</p>';
+      return;
+    }
+
+    cart.forEach(item => {
+
+      total += item.price;
+
+      const itemDiv = document.createElement('div');
+      itemDiv.classList.add('cart-item');
+
+      itemDiv.innerHTML = `
+        <span>${item.name}</span>
+        <span>₹${item.price}</span>
+      `;
+
+      cartBox.appendChild(itemDiv);
+
+    });
+
+    const totalDiv = document.createElement('div');
+    totalDiv.classList.add('total-row');
+
+    totalDiv.innerHTML = `
+      <span>Total</span>
+      <span>₹${total}</span>
+    `;
+
+    cartBox.appendChild(totalDiv);
+
+    cartCount.innerText = `${cart.length} items`;
+
+    checkoutBtn.innerText = `Place Order • ₹${total}`;
+
+  }
+
+
+  checkoutBtn.addEventListener('click', () => {
+
+    if(cart.length === 0){
+      alert('Please add items to cart');
+    }
+    else{
+      alert('🎉 Order placed successfully!');
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
+
+
